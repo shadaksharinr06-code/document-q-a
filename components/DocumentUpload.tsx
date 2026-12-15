@@ -64,14 +64,12 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
       setErrorMessage('File size exceeds the 25MB limit. Please upload a smaller file.');
       return;
     }
-
-    // Validate extension
+// Validate extension
     const ext = file.name.split('.').pop()?.toLowerCase();
-    if (!['pdf', 'docx', 'txt'].includes(ext || '')) {
-      setErrorMessage('Unsupported file format. Please upload a PDF, DOCX, or TXT file.');
+    if (!['pdf', 'docx', 'txt', 'xlsx', 'xls', 'csv', 'png', 'jpg', 'jpeg', 'webp'].includes(ext || '')) {
+      setErrorMessage('Unsupported file format. Please upload a PDF, DOCX, TXT, Excel (XLSX, XLS, CSV), or image (PNG, JPG, JPEG, WEBP) file.');
       return;
     }
-
     const formData = new FormData();
     formData.append('file', file);
 
@@ -89,7 +87,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
 
       // Step 2: Extraction simulation progress step
       const stepTimer1 = setTimeout(() => {
-        setUploadStep('Extracting text & page layout...');
+        setUploadStep('Extracting text & tables & OCR...');
         setProgressPercent(50);
       }, 500);
 
@@ -151,11 +149,10 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
           <input
             ref={fileInputRef}
             type="file"
-            accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"
+            accept=".pdf,.docx,.txt,.xlsx,.xls,.csv,.png,.jpg,.jpeg,.webp,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv,image/*"
             onChange={handleFileSelect}
             className="hidden"
           />
-
           {uploadStep ? (
             <div className="w-full max-w-sm flex flex-col items-center py-4">
               <Loader2 className="w-10 h-10 text-blue-600 animate-spin mb-4" />
@@ -177,7 +174,7 @@ export const DocumentUpload: React.FC<DocumentUploadProps> = ({
                 Drag & drop your document here
               </h3>
               <p className="text-xs text-slate-500 mb-3">
-                Supports <span className="font-medium text-slate-700">PDF, DOCX, TXT</span> up to 25MB
+                Supports <span className="font-medium text-slate-700">PDF, DOCX, TXT, Excel (XLSX, XLS, CSV) &amp; Images (PNG, JPG, WEBP)</span> up to 25MB
               </p>
               <span className="px-3.5 py-1.5 text-xs font-medium text-blue-700 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
                 Browse Files
